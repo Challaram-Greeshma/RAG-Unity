@@ -1,8 +1,12 @@
+import gc
+import shutil
+import time
 from pathlib import Path
 
 from rag.chunker import chunk_html_file
 from rag.config import (
     COLLECTION_NAME,
+    DEFAULT_ABSTAIN_SCORE,
     DEFAULT_MIN_SCORE,
     DEFAULT_TOP_K,
     INGEST_FLUSH_SIZE,
@@ -29,6 +33,7 @@ class RAGPipeline:
         top_k: int = DEFAULT_TOP_K,
         min_score: float = DEFAULT_MIN_SCORE,
         return_context: bool = False,
+        abstain_below: float = DEFAULT_ABSTAIN_SCORE,
     ) -> dict:
         print("=== RAG Pipeline ===")
         print(f"Question: {question}")
@@ -38,6 +43,7 @@ class RAGPipeline:
             question,
             top_k=top_k,
             score_threshold=min_score,
+            abstain_below=abstain_below,
         )
 
         if not retrieved_docs:
@@ -62,6 +68,9 @@ class RAGPipeline:
             sources.append({
                 "id": citation["id"],
                 "source": citation["source_file"],
+                "source_file": citation["source_file"],
+                "source_path": citation.get("source_path")
+                or (doc.get("metadata") or {}).get("source_path", ""),
                 "title": citation["title"],
                 "section": citation["section"],
                 "url": citation["url"],
@@ -102,25 +111,12 @@ def _flush_chunks(vector_store: VectorStore, embedding_manager: EmbeddingManager
     vector_store.add_documents(chunks, embeddings)
 
 
-def ingest(
-    data_directory: str | Path | None = None,
-    store_path: str | Path | None = None,
-    collection_name: str | None = None,
-    scope: str = "all",
-) -> tuple[VectorStore, EmbeddingManager]:
-    """Load HTML, chunk, embed, and write to ChromaDB in batches."""
-    data_directory = Path(data_directory or default_ingest_dir())
-    html_files = list(iter_html_files(data_directory, scope=scope))
-    print(f"Ingesting {len(html_files)} HTML files from {data_directory} (scope={scope})")
-
-    embedding_manager = EmbeddingManager()
-    vector_store = VectorStore(
-        embedding_manager,
-        store_path=store_path or VECTOR_STORE_DIR,
-        collection_name=collection_name or COLLECTION_NAME,
-    )
-    vector_store.reset()
-
+def _fill_store(
+    vector_store: VectorStore,
+    embedding_manager: EmbeddingManager,
+    html_files: list[Path],
+    data_directory: Path,
+) -> int:
     pending = []
     total_chunks = 0
     errors = 0
@@ -154,6 +150,90 @@ def ingest(
         f"Ingest complete: {total_chunks} chunks from {len(html_files)} files "
         f"({errors} errors)"
     )
+    return total_chunks
+
+
+def _release_store(vector_store: VectorStore) -> None:
+    client = vector_store.client
+    vector_store.collection = None
+    vector_store.client = None
+    system = getattr(client, "_system", None) if client is not None else None
+    stop = getattr(system, "stop", None)
+    if callable(stop):
+        try:
+            stop()
+        except Exception:
+            pass
+    gc.collect()
+
+
+def _swap_store(staging: Path, final: Path) -> Path | None:
+    """Replace the live store only after the new one is fully written."""
+    backup = final.parent / f"{final.name}_prev"
+    if backup.exists():
+        shutil.rmtree(backup)
+    if final.exists():
+        final.rename(backup)
+    try:
+        staging.rename(final)
+    except Exception:
+        if backup.exists() and not final.exists():
+            backup.rename(final)
+        raise
+    return backup if backup.exists() else None
+
+
+def ingest(
+    data_directory: str | Path | None = None,
+    store_path: str | Path | None = None,
+    collection_name: str | None = None,
+    scope: str = "all",
+) -> tuple[VectorStore, EmbeddingManager]:
+    """Load HTML, chunk, embed, and write to ChromaDB in batches."""
+    data_directory = Path(data_directory or default_ingest_dir())
+    html_files = list(iter_html_files(data_directory, scope=scope))
+    print(f"Ingesting {len(html_files)} HTML files from {data_directory} (scope={scope})")
+
+    collection = collection_name or COLLECTION_NAME
+    embedding_manager = EmbeddingManager()
+    if store_path is not None:
+        vector_store = VectorStore(
+            embedding_manager,
+            store_path=store_path,
+            collection_name=collection,
+        )
+        vector_store.reset()
+        _fill_store(vector_store, embedding_manager, html_files, data_directory)
+        return vector_store, embedding_manager
+
+    final_path = Path(VECTOR_STORE_DIR)
+    staging_path = final_path.parent / f"{final_path.name}_staging"
+    if staging_path.exists():
+        shutil.rmtree(staging_path)
+    print(f"Building a new store at {staging_path}")
+    vector_store = VectorStore(
+        embedding_manager,
+        store_path=staging_path,
+        collection_name=collection,
+    )
+    vector_store.reset()
+    total_chunks = _fill_store(vector_store, embedding_manager, html_files, data_directory)
+    if total_chunks <= 0:
+        raise RuntimeError(f"Ingest produced no chunks; left the existing store at {final_path}")
+
+    _release_store(vector_store)
+    time.sleep(0.3)
+    backup = _swap_store(staging_path, final_path)
+    vector_store = VectorStore(
+        embedding_manager,
+        store_path=final_path,
+        collection_name=collection,
+    )
+    if vector_store.collection.count() <= 0:
+        raise RuntimeError(f"Rebuilt store at {final_path} is empty")
+    if backup is not None and backup.exists():
+        shutil.rmtree(backup, ignore_errors=True)
+    print(f"Replaced the vector store at {final_path}")
     return vector_store, embedding_manager
 
 

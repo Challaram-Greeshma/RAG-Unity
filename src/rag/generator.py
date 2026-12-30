@@ -8,7 +8,34 @@ from langchain_core.prompts import PromptTemplate
 from langchain_google_genai import ChatGoogleGenerativeAI
 
 from rag.config import LLM_MODEL, PROJECT_ROOT, UNITY_DOCS_BASE
+from rag.llm_retry import invoke_llm
 from rag.retriever import RAGRetriever
+
+ANSWER_PROMPT = PromptTemplate(
+    input_variables=["context", "question"],
+    template="""You answer questions about Unity using only the retrieved documentation context.
+
+Rules:
+- If the context contains the facts needed to answer, answer from that evidence. Include the definitions, menu paths, property names, class roles, and steps that the context states. Do not leave out a relevant fact that is present.
+- Write a complete answer. Read every numbered chunk before you write. Use this layout:
+  1. One or two sentences that answer the question directly.
+  2. A "Details:" list with one bullet per further fact that the chunks state and that bears on the question. Go through the chunks in order and take from each one the purpose, the related objects or components it names, the window, menu or panel names, each step or option, and any condition, warning or recommendation. Cite each bullet.
+- Reuse the documentation's own terms for names and concepts so the answer matches the source wording.
+- When one chunk gives a definition and another gives steps or settings, include both.
+- Answer from whichever chunks address the question. A chunk about a closely related page still counts when it states the facts asked for.
+- Cite the bracket numbers from the context, like [1] or [2].
+- Do not use outside knowledge. If a detail is not in the context, leave it out.
+- A page title or heading by itself is not enough evidence for that page's procedure or definition.
+- If the context supports part of the answer, give that part and cite it. Do not fill the missing part from memory.
+- Use this sentence only when the context contains none of the facts needed to answer: "The retrieved documentation does not contain enough information to answer this question."
+
+Context:
+{context}
+
+Question: {question}
+
+Answer:""",
+)
 
 load_dotenv(PROJECT_ROOT / ".env")
 load_dotenv()
@@ -35,7 +62,7 @@ class RAGGenerator:
                 "Add it to a .env file in the project root."
             )
 
-        self.llm = ChatGoogleGenerativeAI(model=model_name)
+        self.llm = ChatGoogleGenerativeAI(model=model_name, timeout=90)
         print(f"Loaded Gemini model: {model_name}")
 
     def _page_url(self, metadata: dict) -> str:
@@ -70,6 +97,7 @@ class RAGGenerator:
                 "title": metadata.get("title", ""),
                 "section": metadata.get("section", ""),
                 "source_file": metadata.get("source_file", "unknown"),
+                "source_path": metadata.get("source_path", ""),
                 "url": self._page_url(metadata),
                 "score": doc.get("similarity_score", 0.0),
             })
@@ -110,22 +138,10 @@ class RAGGenerator:
         return str(content)
 
     def generate_response(self, query: str, context: str, max_length: int = 500) -> str:
-        prompt_template = PromptTemplate(
-            input_variables=["context", "question"],
-            template="""You are a helpful document AI assistant. Use the following context to answer the question accurately and concisely.
-Cite the original HTML pages using the bracket numbers from the context, like [1] or [2].
-
-Context:
-{context}
-
-Question: {question}
-
-Answer: Provide a clear and informative answer based on the context above, with inline citations. If the context doesn't contain enough information to answer the question, say so.""",
-        )
-        formatted_prompt = prompt_template.format(context=context, question=query)
+        formatted_prompt = ANSWER_PROMPT.format(context=context, question=query)
         try:
             messages = [HumanMessage(content=formatted_prompt)]
-            response = self.llm.invoke(messages)
+            response = invoke_llm(self.llm, messages)
             return self._as_text(response.content)
         except Exception as e:
             return f"Error generating response: {str(e)}"
@@ -138,7 +154,7 @@ Question: {query}
 Answer:"""
         try:
             messages = [HumanMessage(content=simple_prompt)]
-            response = self.llm.invoke(messages)
+            response = invoke_llm(self.llm, messages)
             return self._as_text(response.content)
         except Exception as e:
             return f"Error: {str(e)}"

@@ -37,6 +37,7 @@ coverage.xml
 
 # Jupyter
 .ipynb_checkpoints/
+notebook/
 
 # Generated ChromaDB (rebuild with `rag ingest`)
 data/vector_store/

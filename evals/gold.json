@@ -1,0 +1,634 @@
+{
+  "cases": [
+    {
+      "id": "script-workflow",
+      "question": "What is a script in a 2D Unity game?",
+      "expected_sources": [
+        "2d-game-creation-wokflow.html"
+      ],
+      "expected_source_paths": [
+        "Manual/2d-game-creation-wokflow.html"
+      ],
+      "must_include": [
+        "GameObjects",
+        "MonoBehaviour"
+      ],
+      "should_abstain": false
+    },
+    {
+      "id": "switch-2d-3d-mode",
+      "question": "How do I switch between 2D and 3D mode?",
+      "expected_sources": [
+        "2DAnd3DModeSettings.html"
+      ],
+      "expected_source_paths": [
+        "Manual/2DAnd3DModeSettings.html"
+      ],
+      "must_include": [
+        "Edit > Project Settings",
+        "Default Behavior Mode"
+      ],
+      "should_abstain": false
+    },
+    {
+      "id": "sorting-layer",
+      "question": "Where is the new sorting layer and how do I put a sprite on it?",
+      "expected_sources": [
+        "2d-renderer-sorting.html"
+      ],
+      "expected_source_paths": [
+        "Manual/2d-renderer-sorting.html"
+      ],
+      "must_include": [
+        "Sorting Layer",
+        "Order in Layer",
+        "Tags and Layers"
+      ],
+      "should_abstain": false
+    },
+    {
+      "id": "2d-vs-3d-projects",
+      "question": "How do I choose between a 2D and 3D Unity project?",
+      "expected_sources": [
+        "2Dor3D.html"
+      ],
+      "expected_source_paths": [
+        "Manual/2Dor3D.html"
+      ],
+      "must_include": [
+        "sprites",
+        "textures",
+        "swap between 2D or 3D mode"
+      ],
+      "should_abstain": false
+    },
+    {
+      "id": "what-is-gameobject",
+      "question": "What is a GameObject?",
+      "expected_sources": [
+        "GameObjects.html"
+      ],
+      "expected_source_paths": [
+        "Manual/GameObjects.html"
+      ],
+      "must_include": [
+        "fundamental objects",
+        "Components"
+      ],
+      "should_abstain": false
+    },
+    {
+      "id": "create-scripts",
+      "question": "How do I create a C# script in Unity?",
+      "expected_sources": [
+        "creating-scripts.html"
+      ],
+      "expected_source_paths": [
+        "Manual/creating-scripts.html"
+      ],
+      "must_include": [
+        "Assets > Create > Scripting",
+        "MonoBehaviour"
+      ],
+      "should_abstain": false
+    },
+    {
+      "id": "intro-programming",
+      "question": "What language does Unity use for programming?",
+      "expected_sources": [
+        "intro-to-scripting.html"
+      ],
+      "expected_source_paths": [
+        "Manual/intro-to-scripting.html"
+      ],
+      "must_include": [
+        "C#",
+        "Scripting API"
+      ],
+      "should_abstain": false
+    },
+    {
+      "id": "what-is-prefab",
+      "question": "What is a Prefab?",
+      "expected_sources": [
+        "Prefabs.html"
+      ],
+      "expected_source_paths": [
+        "Manual/Prefabs.html"
+      ],
+      "must_include": [
+        "reusable asset",
+        "template",
+        "instances"
+      ],
+      "should_abstain": false
+    },
+    {
+      "id": "create-prefab",
+      "question": "How do I create a Prefab asset?",
+      "expected_sources": [
+        "CreatingPrefabs.html"
+      ],
+      "expected_source_paths": [
+        "Manual/CreatingPrefabs.html"
+      ],
+      "must_include": [
+        "drag the GameObject",
+        "Project window",
+        "Assets folder"
+      ],
+      "should_abstain": false
+    },
+    {
+      "id": "what-is-scene",
+      "question": "What is a Scene in Unity?",
+      "expected_sources": [
+        "CreatingScenes.html"
+      ],
+      "expected_source_paths": [
+        "Manual/CreatingScenes.html"
+      ],
+      "must_include": [
+        "assets that contain all or part of a game",
+        "Camera",
+        "Light"
+      ],
+      "should_abstain": false
+    },
+    {
+      "id": "transform-manual",
+      "question": "What does the Transform component store?",
+      "expected_sources": [
+        "class-Transform.html"
+      ],
+      "expected_source_paths": [
+        "Manual/class-Transform.html"
+      ],
+      "must_include": [
+        "Position",
+        "Rotation",
+        "Scale"
+      ],
+      "should_abstain": false
+    },
+    {
+      "id": "transform-api",
+      "question": "What does the Transform scripting API represent?",
+      "expected_sources": [
+        "Transform.html"
+      ],
+      "expected_source_paths": [
+        "ScriptReference/Transform.html"
+      ],
+      "must_include": [
+        "position",
+        "rotation",
+        "scale",
+        "parent"
+      ],
+      "should_abstain": false
+    },
+    {
+      "id": "camera-manual",
+      "question": "Where do I configure Camera component properties in the Built-In Render Pipeline?",
+      "expected_sources": [
+        "class-Camera.html"
+      ],
+      "expected_source_paths": [
+        "Manual/class-Camera.html"
+      ],
+      "must_include": [
+        "Camera",
+        "Inspector"
+      ],
+      "should_abstain": false
+    },
+    {
+      "id": "camera-api",
+      "question": "What is a Camera in the Unity Scripting API?",
+      "expected_sources": [
+        "Camera.html"
+      ],
+      "expected_source_paths": [
+        "ScriptReference/Camera.html"
+      ],
+      "must_include": [
+        "player views the world",
+        "screen space"
+      ],
+      "should_abstain": false
+    },
+    {
+      "id": "gameobject-class-manual",
+      "question": "What does the GameObject class represent in the Manual?",
+      "expected_sources": [
+        "class-GameObject.html"
+      ],
+      "expected_source_paths": [
+        "Manual/class-GameObject.html"
+      ],
+      "must_include": [
+        "anything that can exist in a Scene",
+        "container for functional components"
+      ],
+      "should_abstain": false
+    },
+    {
+      "id": "gameobject-api",
+      "question": "What is GameObject in the Scripting API?",
+      "expected_sources": [
+        "GameObject.html"
+      ],
+      "expected_source_paths": [
+        "ScriptReference/GameObject.html"
+      ],
+      "must_include": [
+        "base class for all objects that can exist in a scene",
+        "components"
+      ],
+      "should_abstain": false
+    },
+    {
+      "id": "add-component",
+      "question": "How do I add a component to a GameObject in script?",
+      "expected_sources": [
+        "GameObject.AddComponent.html"
+      ],
+      "expected_source_paths": [
+        "ScriptReference/GameObject.AddComponent.html"
+      ],
+      "must_include": [
+        "AddComponent",
+        "Object.Destroy"
+      ],
+      "should_abstain": false
+    },
+    {
+      "id": "scriptable-object",
+      "question": "What is a ScriptableObject?",
+      "expected_sources": [
+        "class-ScriptableObject.html"
+      ],
+      "expected_source_paths": [
+        "Manual/class-ScriptableObject.html"
+      ],
+      "must_include": [
+        "not attached to GameObjects",
+        "data store",
+        "assets"
+      ],
+      "should_abstain": false
+    },
+    {
+      "id": "what-is-sprite",
+      "question": "What are sprites in Unity?",
+      "expected_sources": [
+        "sprite-landing.html"
+      ],
+      "expected_source_paths": [
+        "Manual/sprite/sprite-landing.html"
+      ],
+      "must_include": [
+        "2D asset",
+        "textures"
+      ],
+      "should_abstain": false
+    },
+    {
+      "id": "sprite-renderer",
+      "question": "What does the Sprite Renderer component do?",
+      "expected_sources": [
+        "sprite-renderer-reference.html"
+      ],
+      "expected_source_paths": [
+        "Manual/sprite/renderer/sprite-renderer-reference.html"
+      ],
+      "must_include": [
+        "renders a sprite",
+        "scene"
+      ],
+      "should_abstain": false
+    },
+    {
+      "id": "2d-primitives",
+      "question": "What are 2D primitive GameObjects for?",
+      "expected_sources": [
+        "2DPrimitiveObjects.html"
+      ],
+      "expected_source_paths": [
+        "Manual/2DPrimitiveObjects.html"
+      ],
+      "must_include": [
+        "prototype",
+        "2D Sprite package"
+      ],
+      "should_abstain": false
+    },
+    {
+      "id": "2d-feature-set",
+      "question": "What does the 2D feature set include?",
+      "expected_sources": [
+        "2DFeature.html"
+      ],
+      "expected_source_paths": [
+        "Manual/2DFeature.html"
+      ],
+      "must_include": [
+        "Sprites",
+        "2D physics",
+        "packages"
+      ],
+      "should_abstain": false
+    },
+    {
+      "id": "2d-urp",
+      "question": "How do I develop 2D games in URP?",
+      "expected_sources": [
+        "2d-urp-landing.html"
+      ],
+      "expected_source_paths": [
+        "Manual/2d-urp-landing.html"
+      ],
+      "must_include": [
+        "2D lighting",
+        "Pixel Perfect"
+      ],
+      "should_abstain": false
+    },
+    {
+      "id": "light-manual",
+      "question": "Where are Light component settings in the Built-In Render Pipeline?",
+      "expected_sources": [
+        "class-Light.html"
+      ],
+      "expected_source_paths": [
+        "Manual/class-Light.html"
+      ],
+      "must_include": [
+        "Light Inspector",
+        "render pipeline"
+      ],
+      "should_abstain": false
+    },
+    {
+      "id": "rigidbody-manual",
+      "question": "What does a Rigidbody component do?",
+      "expected_sources": [
+        "class-Rigidbody.html"
+      ],
+      "expected_source_paths": [
+        "Manual/class-Rigidbody.html"
+      ],
+      "must_include": [
+        "physics",
+        "forces",
+        "Transform"
+      ],
+      "should_abstain": false
+    },
+    {
+      "id": "rigidbody-api",
+      "question": "How does the Rigidbody scripting API control motion?",
+      "expected_sources": [
+        "Rigidbody.html"
+      ],
+      "expected_source_paths": [
+        "ScriptReference/Rigidbody.html"
+      ],
+      "must_include": [
+        "physics engine",
+        "gravity",
+        "FixedUpdate"
+      ],
+      "should_abstain": false
+    },
+    {
+      "id": "rigidbody2d-api",
+      "question": "What is Rigidbody2D used for?",
+      "expected_sources": [
+        "Rigidbody2D.html"
+      ],
+      "expected_source_paths": [
+        "ScriptReference/Rigidbody2D.html"
+      ],
+      "must_include": [
+        "physics movement",
+        "Collider2D"
+      ],
+      "should_abstain": false
+    },
+    {
+      "id": "collider-api",
+      "question": "What is a Collider in the Scripting API?",
+      "expected_sources": [
+        "Collider.html"
+      ],
+      "expected_source_paths": [
+        "ScriptReference/Collider.html"
+      ],
+      "must_include": [
+        "base class of all colliders",
+        "Rigidbody"
+      ],
+      "should_abstain": false
+    },
+    {
+      "id": "monobehaviour-api",
+      "question": "What is MonoBehaviour in the Scripting API?",
+      "expected_sources": [
+        "MonoBehaviour.html"
+      ],
+      "expected_source_paths": [
+        "ScriptReference/MonoBehaviour.html"
+      ],
+      "must_include": [
+        "base class",
+        "lifecycle",
+        "GameObject"
+      ],
+      "should_abstain": false
+    },
+    {
+      "id": "abstain-off-corpus",
+      "question": "How does photosynthesis work in rainforest canopies?",
+      "expected_sources": [],
+      "expected_source_paths": [],
+      "must_include": [],
+      "should_abstain": true
+    },
+    {
+      "id": "ui-toolkit-data-binding",
+      "question": "What is data binding?",
+      "expected_sources": [
+        "UIE-data-binding.html"
+      ],
+      "expected_source_paths": [
+        "Manual/UIE-data-binding.html"
+      ],
+      "must_include": [
+        "synchronizes properties of non-UI objects",
+        "link between the property and the visual control"
+      ],
+      "should_abstain": false
+    },
+    {
+      "id": "create-cubemap",
+      "question": "How do I create a cubemap?",
+      "expected_sources": [
+        "class-Cubemap-create.html"
+      ],
+      "expected_source_paths": [
+        "Manual/class-Cubemap-create.html"
+      ],
+      "must_include": [
+        "import from a texture",
+        "Texture Shape",
+        "Cube"
+      ],
+      "should_abstain": false
+    },
+    {
+      "id": "common-cubemap-layouts",
+      "question": "What are the common layouts for cubemaps?",
+      "expected_sources": [
+        "class-Cubemap-create.html"
+      ],
+      "expected_source_paths": [
+        "Manual/class-Cubemap-create.html"
+      ],
+      "must_include": [
+        "vertical cross",
+        "horizontal cross",
+        "column and row of cubemap faces",
+        "LatLong",
+        "SphereMap"
+      ],
+      "should_abstain": false
+    },
+    {
+      "id": "event-function-execution-order",
+      "question": "What is the event function execution order in Unity?",
+      "expected_sources": [
+        "execution-order.html"
+      ],
+      "expected_source_paths": [
+        "Manual/execution-order.html"
+      ],
+      "must_include": [
+        "event functions",
+        "execution order",
+        "initialization",
+        "frame updates",
+        "physics",
+        "rendering"
+      ],
+      "should_abstain": false
+    },
+    {
+      "id": "customizing-new-scene-creation",
+      "question": "How can I customize new scene creation in Unity?",
+      "expected_sources": [
+        "scene-templates.html",
+        "scene-templates-settings.html",
+        "scene-templates-customizing-scene-instantiation.html"
+      ],
+      "expected_source_paths": [
+        "Manual/scene-templates.html",
+        "Manual/scene-templates-settings.html",
+        "Manual/scene-templates-customizing-scene-instantiation.html"
+      ],
+      "must_include": [
+        "Scene Template",
+        "New Scene settings",
+        "scene templates",
+        "custom scripts or template settings"
+      ],
+      "should_abstain": false
+    },
+    {
+      "id": "sample-output-textures-in-shader",
+      "question": "How do I sample output textures in a shader?",
+      "expected_sources": [
+        "urp/writing-shaders-urp-unlit-texture.html"
+      ],
+      "expected_source_paths": [
+        "Manual/urp/writing-shaders-urp-unlit-texture.html"
+      ],
+      "must_include": [
+        "declare the texture in the ShaderLab Properties block",
+        "use SAMPLE_TEXTURE2D",
+        "provide the texture, sampler, and UV coordinates"
+      ],
+      "should_abstain": false
+    },
+    {
+      "id": "animation-layer-base-weight",
+      "question": "Should the weight value of the base layer always be set to one, or should the weight be zero when using another layer?",
+      "expected_sources": [
+        "Animations.AnimatorControllerLayer-defaultWeight.html",
+        "Animations.AnimatorLayerBlendingMode.Override.html"
+      ],
+      "expected_source_paths": [
+        "ScriptReference/Animations.AnimatorControllerLayer-defaultWeight.html",
+        "ScriptReference/Animations.AnimatorLayerBlendingMode.Override.html"
+      ],
+      "must_include": [
+        "the first Animator Controller layer does not use defaultWeight",
+        "Override layers override animations from previous layers"
+      ],
+      "should_abstain": false
+    },
+    {
+      "id": "audio-settings-scope",
+      "question": "What do Audio settings apply to in Unity?",
+      "expected_sources": [
+        "class-AudioManager.html"
+      ],
+      "expected_source_paths": [
+        "Manual/class-AudioManager.html"
+      ],
+      "must_include": [
+        "Edit > Project Settings > Audio",
+        "all sounds played in the scene",
+        "global volume",
+        "default speaker mode"
+      ],
+      "should_abstain": false
+    },
+    {
+      "id": "anti-aliasing-benefits",
+      "question": "How does adding anti-aliasing help, and should I use it?",
+      "expected_sources": [
+        "urp/anti-aliasing.html"
+      ],
+      "expected_source_paths": [
+        "Manual/urp/anti-aliasing.html"
+      ],
+      "must_include": [
+        "reduces jagged edges",
+        "improves visual smoothness",
+        "performance cost",
+        "choose an anti-aliasing method based on visual quality and performance requirements"
+      ],
+      "should_abstain": false
+    },
+    {
+      "id": "profiler-command-line-arguments",
+      "question": "What command-line arguments can I use to configure the Unity Profiler?",
+      "expected_sources": [
+        "profiler-command-line-arguments.html"
+      ],
+      "expected_source_paths": [
+        "Manual/profiler-command-line-arguments.html"
+      ],
+      "must_include": [
+        "-profiler-enable",
+        "-profiler-log-file",
+        "-profiler-capture-frame-count",
+        "-profiler-maxusedmemory",
+        "-connection-id"
+      ],
+      "should_abstain": false
+    }
+  ]
+}
